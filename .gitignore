@@ -23,3 +23,40 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# 忽略所有数据库文件
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+annotations.json
+
+# 忽略Python的虚拟环境和缓存文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+env/
+.env/
+
+# 忽略模型文件和检查点
+*.pt
+*.pth
+*.bin
+*.safetensors
+checkpoints/
+models/
+3_models/
+
+# 忽略训练日志和临时文件
+*.log
+training_logs/
+runs/
+wandb/
+
+# 忽略LLaMA-Factory相关文件
+saves/
+logs/
+cache/
