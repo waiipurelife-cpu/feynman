@@ -60,3 +60,7 @@ wandb/
 saves/
 logs/
 cache/
+
+# 忽略Git凭据文件
+.git-credentials
+.git-credential-*
