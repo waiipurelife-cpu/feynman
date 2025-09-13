@@ -1,0 +1,357 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Deep Gray Palette for Sophisticated Depth */
+    --background: 0 0% 6.7%;              /* #111111 - deepest base */
+    --foreground: 0 0% 95%;               /* Crisp white text */
+
+    --card: 0 0% 11.8%;                   /* #1E1E1E - cards/containers */
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 11.8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 234 89% 74%;               /* Modern blue accent */
+    --primary-foreground: 0 0% 6.7%;
+
+    --secondary: 0 0% 16.5%;              /* #2A2A2A - inputs */
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 13%;                    /* Subtle background */
+    --muted-foreground: 0 0% 63%;         /* Balanced gray text */
+
+    --accent: 270 95% 75%;                /* Purple accent */
+    --accent-foreground: 0 0% 6.7%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;                   /* Subtle borders */
+    --input: 0 0% 16.5%;                  /* Input backgrounds */
+    --ring: 234 89% 74%;                  /* Focus rings */
+
+    --radius: 0.75rem;                    /* Refined rounded corners */
+
+    /* Custom shadows for depth */
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.1);
+    --shadow-medium: 0 4px 16px -4px hsl(0 0% 0% / 0.2);
+    --shadow-glow: 0 0 20px hsl(var(--primary) / 0.3);
+    --shadow-glow-accent: 0 0 20px hsl(var(--accent) / 0.3);
+
+    /* Typography system */
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --letter-spacing-tight: -0.025em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.025em;
+    --line-height-relaxed: 1.6;
+
+    /* Typography Scale */
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 18px;
+    --text-xl: 20px;
+    --text-2xl: 24px;
+    --text-3xl: 30px;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+.dark {
+    /* Feynman Design System - Premium Dark Mode */
+    --background: 0 0% 8%;                /* #141414 - Refined dark */
+    --foreground: 0 0% 96%;               /* #F5F5F5 - Enhanced readability */
+
+    --card: 0 0% 10%;                     /* #1A1A1A - Elevated surface */
+    --card-foreground: 0 0% 94%;          /* #F0F0F0 */
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 230 85% 68%;               /* #4F46E5 - Deep indigo accent */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 12%;                /* #1F1F1F - Subtle elevation */
+    --secondary-foreground: 0 0% 88%;     /* #E1E1E1 */
+
+    --muted: 0 0% 6%;                     /* #0F0F0F - Deepest background */
+    --muted-foreground: 0 0% 60%;         /* #999999 - Balanced gray */
+
+    --accent: 230 85% 68%;                /* Same as primary */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14%;                   /* #242424 - Minimal borders */
+    --input: 0 0% 11%;                    /* #1C1C1C - Input background */
+    --ring: 230 85% 68%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', 'Noto Sans SC', system-ui, sans-serif;
+    line-height: var(--line-height-relaxed);
+    letter-spacing: var(--letter-spacing-normal);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  
+  /* Typography improvements */
+  .text-label {
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+  }
+  
+  .text-body {
+    line-height: var(--line-height-relaxed);
+  }
+  
+  /* Focus glow effects - replace harsh borders */
+  .focus-glow:focus-within {
+    box-shadow: var(--shadow-glow);
+    border-color: transparent;
+  }
+  
+  .focus-glow-accent:focus-within {
+    box-shadow: var(--shadow-glow-accent);
+    border-color: transparent;
+  }
+  
+  /* Card depth system */
+  .depth-1 {
+    background-color: hsl(var(--card));
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .depth-2 {
+    background-color: hsl(var(--secondary));
+    box-shadow: var(--shadow-medium);
+  }
+  
+  /* Remove default borders on inputs and cards */
+  .no-border {
+    border: none;
+  }
+
+  /* Language-specific font adjustments */
+  body.lang-zh {
+    font-family: 'Poppins', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  body.lang-zh .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Consolas', monospace;
+  }
+
+  body.lang-en {
+    font-family: 'Poppins', '-apple-system', 'BlinkMacSystemFont', sans-serif;
+    letter-spacing: var(--letter-spacing-normal);
+  }
+
+  body.lang-en .font-mono {
+    font-family: 'JetBrains Mono', 'SF Mono', 'Monaco', 'Inconsolata', 'Consolas', monospace;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.5);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.7);
+  }
+}
+
+/* Feynman Design System Components */
+
+/* Typography Scale with Dynamic Language Support */
+
+/* 中文排版优化 */
+body.lang-zh .text-display {
+  font-size: var(--text-3xl);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+body.lang-zh .text-heading {
+  font-size: var(--text-xl);
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+body.lang-zh .text-body {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+body.lang-zh .text-caption {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+
+body.lang-zh .text-label {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+
+/* 英文排版优化 */
+body.lang-en .text-display {
+  font-size: var(--text-3xl);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+body.lang-en .text-heading {
+  font-size: var(--text-xl);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+body.lang-en .text-body {
+  font-size: var(--text-base);
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+body.lang-en .text-caption {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+
+body.lang-en .text-label {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Elevated Card System */
+.feynman-card {
+  @apply bg-card rounded-lg;
+  box-shadow: 0 1px 2px hsl(0 0% 0% / 0.06);
+  border: 1px solid hsl(var(--border));
+}
+
+.feynman-card-elevated {
+  @apply bg-card rounded-lg;
+  box-shadow: 0 4px 12px hsl(0 0% 0% / 0.1);
+  border: 1px solid hsl(var(--border));
+}
+
+/* Modern Input System */
+.feynman-input {
+  @apply bg-input rounded-lg px-4 py-3 text-body;
+  border: 1px solid hsl(var(--border));
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.feynman-input:focus {
+  @apply outline-none ring-2 ring-primary/20 border-primary;
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+}
+
+.feynman-input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Button System */
+.feynman-button {
+  @apply bg-primary text-primary-foreground rounded-lg px-6 py-3 text-label;
+  border: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px hsl(0 0% 0% / 0.1);
+}
+
+.feynman-button:hover {
+  background: hsl(var(--primary) / 0.9);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px hsl(var(--primary) / 0.25);
+}
+
+.feynman-button:active {
+  transform: translateY(0);
+}
+
+/* Spacing System - 8px grid */
+.spacing-xs { padding: 4px; }
+.spacing-sm { padding: 8px; }
+.spacing-md { padding: 16px; }
+.spacing-lg { padding: 24px; }
+.spacing-xl { padding: 32px; }
+
+.gap-xs { gap: 4px; }
+.gap-sm { gap: 8px; }
+.gap-md { gap: 16px; }
+.gap-lg { gap: 24px; }
+.gap-xl { gap: 32px; }
+
+/* Minimal Functional Animations */
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Minimal Animation Utilities */
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s infinite;
+}
